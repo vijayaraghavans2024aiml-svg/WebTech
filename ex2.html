@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Registration Page</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #74ebd5, #ACB6E5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      width: 350px;
+    }
+    h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+      color: #444;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      transition: border-color 0.3s;
+    }
+    input:focus {
+      border-color: #74ebd5;
+      outline: none;
+    }
+    .error {
+      color: red;
+      font-size: 0.9em;
+      margin-top: 3px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 20px;
+      background: #74ebd5;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #4bb3a7;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Registration Form</h2>
+    <form id="registrationForm" onsubmit="return validateForm()">
+      <label for="firstName">First Name</label>
+      <input type="text" id="firstName">
+      <div id="firstNameError" class="error"></div>
+
+      <label for="lastName">Last Name</label>
+      <input type="text" id="lastName">
+      <div id="lastNameError" class="error"></div>
+
+      <label for="address">Address</label>
+      <input type="text" id="address">
+      <div id="addressError" class="error"></div>
+
+      <label for="password">Password</label>
+      <input type="password" id="password">
+      <div id="passwordError" class="error"></div>
+
+      <label for="email">Email</label>
+      <input type="text" id="email">
+      <div id="emailError" class="error"></div>
+
+      <label for="mobile">Mobile Number</label>
+      <input type="text" id="mobile">
+      <div id="mobileError" class="error"></div>
+
+      <button type="submit">Register</button>
+    </form>
+  </div>
+
+  <script>
+    function validateForm() {
+      let valid = true;
+
+      // Clear previous errors
+      document.querySelectorAll(".error").forEach(el => el.textContent = "");
+
+      // First Name
+      const firstName = document.getElementById("firstName").value.trim();
+      if (!/^[A-Za-z]+$/.test(firstName) || firstName.length < 6) {
+        document.getElementById("firstNameError").textContent =
+          "First name must be alphabets only and at least 6 characters.";
+        valid = false;
+      }
+
+      // Last Name
+      const lastName = document.getElementById("lastName").value.trim();
+      if (lastName === "") {
+        document.getElementById("lastNameError").textContent =
+          "Last name cannot be empty.";
+        valid = false;
+      }
+
+      // Address
+      const address = document.getElementById("address").value.trim();
+      if (address === "") {
+        document.getElementById("addressError").textContent =
+          "Address cannot be empty.";
+        valid = false;
+      }
+
+      // Password
+      const password = document.getElementById("password").value;
+      if (password.length < 6) {
+        document.getElementById("passwordError").textContent =
+          "Password must be at least 6 characters.";
+        valid = false;
+      }
+
+      // Email
+      const email = document.getElementById("email").value.trim();
+      const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-z]{2,}$/;
+      if (!emailPattern.test(email)) {
+        document.getElementById("emailError").textContent =
+          "Enter a valid email (name@domain.com).";
+        valid = false;
+      }
+
+      // Mobile
+      const mobile = document.getElementById("mobile").value.trim();
+      if (!/^[0-9]{10}$/.test(mobile)) {
+        document.getElementById("mobileError").textContent =
+          "Mobile number must be exactly 10 digits.";
+        valid = false;
+      }
+
+      if (valid) {
+        alert("Registration successful!");
+      }
+      return valid;
+    }
+  </script>
+</body>
+</html>
